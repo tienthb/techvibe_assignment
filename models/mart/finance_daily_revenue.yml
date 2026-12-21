@@ -1,0 +1,24 @@
+models:
+  - name: finance_daily_revenue
+    description: >
+      Daily revenue by UTC order date and payment method, using Finance's
+      rules. Do not sum order_count across payment methods, because one order
+      can be paid with more than one method.
+    data_tests:
+      - unique:
+          arguments:
+            column_name: "concat(order_date, '|', payment_method)"
+    columns:
+      - name: order_date
+        data_tests:
+          - not_null
+      - name: payment_method
+        data_tests:
+          - not_null
+      - name: order_count
+        data_tests:
+          - not_null
+      - name: amount
+        description: Sum of successful payments in dollars.
+        data_tests:
+          - not_null

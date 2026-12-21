@@ -1,0 +1,11 @@
+models:
+  - name: customers
+    description: Current customer export with names, email and phone masked.
+    columns:
+      - name: id
+        data_tests:
+          - unique
+          - not_null
+      - name: is_test
+        data_tests:
+          - not_null

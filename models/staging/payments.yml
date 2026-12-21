@@ -1,0 +1,16 @@
+models:
+  - name: payments
+    description: Current payments. Excludes deleted payments.
+    columns:
+      - name: id
+        data_tests:
+          - unique
+          - not_null
+      - name: order_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('orders')
+                field: id
+              config:
+                severity: warn

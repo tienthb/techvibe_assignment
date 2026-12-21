@@ -1,0 +1,7 @@
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: cdc_orders
+      - name: cdc_payments
+      - name: customers

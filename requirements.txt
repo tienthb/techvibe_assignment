@@ -1,0 +1,4 @@
+dbt-duckdb==1.9.4
+dbt-core==1.12.8
+duckdb==2.0.1
+duckdb-cli==2.0.1

@@ -1,0 +1,10 @@
+seeds:
+  - name: finance_reference
+    description: Finance's daily revenue pulled from the app database for orders created 10 to 16 Apr 2018.
+    config:
+      schema: raw
+      column_types:
+        order_date: date
+        payment_method: varchar
+        order_count: integer
+        amount: decimal(18, 2)

@@ -1,0 +1,16 @@
+snapshots:
+  - name: customers_history
+    relation: source('raw', 'customers')
+    config:
+      schema: staging
+      strategy: timestamp
+      unique_key: id
+      updated_at: updated_at
+    data_tests:
+      - unique:
+          arguments:
+            column_name: "case when dbt_valid_to is null then id end"
+    columns:
+      - name: id
+        data_tests:
+          - not_null

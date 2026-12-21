@@ -1,0 +1,38 @@
+models:
+  - name: cdc_payments
+    description: >
+      Latest CDC event per payment, including delete tombstones. Incremental
+      delete+insert on id, ranked by lsn, source_ts, kafka_offset, ingested_at.
+    columns:
+      - name: id
+        data_tests:
+          - unique
+          - not_null
+      - name: op
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['r', 'c', 'u', 'd']
+      - name: lsn
+        data_tests:
+          - not_null
+      - name: order_id
+        data_tests:
+          - not_null:
+              config:
+                where: "op != 'd'"
+      - name: amount
+        description: Amount in cents.
+        data_tests:
+          - not_null:
+              config:
+                where: "op != 'd'"
+      - name: status
+        data_tests:
+          - not_null:
+              config:
+                where: "op != 'd'"
+          - accepted_values:
+              arguments:
+                values: ['pending', 'success', 'failed']

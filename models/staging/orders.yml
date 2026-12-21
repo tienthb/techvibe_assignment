@@ -1,0 +1,16 @@
+models:
+  - name: orders
+    description: Current orders. Excludes deleted orders.
+    columns:
+      - name: id
+        data_tests:
+          - unique
+          - not_null
+      - name: user_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('customers')
+                field: id
+              config:
+                severity: warn
